@@ -1,0 +1,27 @@
+{
+    "valid_login_admin" :
+    {"username" : "admin",
+    "password" : "123qwe"           
+    },
+    "valid_login_opadmin" :
+    {"username" : "op_admin1",
+    "password" : "TATweer@123"           
+    },
+
+    "valid_login_deptuser" :
+    {"username" : "fire_dept",
+    "password" : "TATweer@123" 
+    },
+
+    "valid_login_driver":
+    {"username" : "legal_driver8",
+    "password" : "TATweer@123"           
+    },
+
+    "invalid_login" :
+    {"username" : "admin",
+    "password" : "123qwer"            
+    }
+
+}
+
