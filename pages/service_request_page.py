@@ -13,7 +13,7 @@ class ServiceRequestPage(BasePage):
 
         # Define locators specific to the Service Request Page here
         self.create_servicerequest = (By.XPATH, "//button[text()=' Create Service Vehicle Request']")
-        self.vehicle_category = (By.XPATH, "//mat-label[text()='Vehicle Category']/parent::label/following-sibling::mat-select")
+        self.vehicle_category = (By.XPATH, "//app-filterable-select[@formcontrolname='vehicleCategoryId']")
         self.vehicle_category_search = (By.XPATH, "//div[contains(@id, 'mat-select')]/div/div/div/input")
         self.vehicle_category_list = (By.XPATH, "//div[contains(@id, 'mat-select')]/div/div/mat-option")
         self.phone_number = (By.XPATH, "//mat-label[text()='Phone Number']/parent::label/following-sibling::input")
@@ -39,7 +39,7 @@ class ServiceRequestPage(BasePage):
         )
    
         self.driver.find_element(*self.create_servicerequest).click()
-        time.sleep(1)
+        time.sleep(3)
         select_from_dropdown(self.driver, self.vehicle_category, self.vehicle_category_search, "Light Vehicle", self.vehicle_category_list)
         self.driver.find_element(*self.phone_number).send_keys(phonenumber)
         self.driver.find_element(*self.remarks).send_keys(remarks)
@@ -49,7 +49,7 @@ class ServiceRequestPage(BasePage):
    
         self.driver.find_element(*self.submit).click()
         # Wait for submission to complete, e.g., wait for a success message or overlay to disappear
-        WebDriverWait(self.driver, 10).until(EC.invisibility_of_element_located((By.XPATH, "overlay_xpath")))
+        # WebDriverWait(self.driver, 10).until(EC.invisibility_of_element_located((By.XPATH, "overlay_xpath")))
         time.sleep(2)  # Additional wait to ensure the request is processed
 
     def approve_service_request(self):
@@ -65,13 +65,13 @@ class ServiceRequestPage(BasePage):
             time.sleep(1)
             click_visible(self.driver, self.approve_reject_action)
             time.sleep(1)
-            select_from_dropdown(self.driver, self.vehicle, self.vehicle_search, "10-8799", self.vehicle_list)
+            select_from_dropdown(self.driver, self.vehicle, self.vehicle_search, "7007", self.vehicle_list)
             click_visible(self.driver, self.approve_button)
             WebDriverWait(self.driver, 10).until(
                 EC.element_to_be_clickable(self.yes_button))
             click_visible(self.driver, self.yes_button)
             # Wait for approval to complete, e.g., wait for a success message or overlay to disappear
-            WebDriverWait(self.driver, 10).until(EC.invisibility_of_element_located((By.XPATH, "overlay_xpath")))
+            # WebDriverWait(self.driver, 10).until(EC.invisibility_of_element_located((By.XPATH, "overlay_xpath")))
             time.sleep(2)  # Additional wait to ensure the approval is processed
         except Exception as e:
             print(f"Error during approve_service_request: {e}")
